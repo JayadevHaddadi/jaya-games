@@ -56,14 +56,15 @@ def card(g):
     badges = [f'<span class="badge">{g["players"]} players</span>', f'<span class="badge">{g["time"]}</span>',
               f'<span class="badge">{STATUS[g["status"]]}</span>']
     if g.get('physical'):
-        badges.append('<span class="badge">Physical copies: India now, worldwide soon</span>')
+        badges.append('<span class="badge">Physical copies from Jaya Games</span>')
     title = f'<a href="{g["page"]}">{escape(g["name"])}</a>' if g.get('page') else escape(g['name'])
     return (f'<article class="card"><img src="img/{g["slug"]}-banner.webp" alt="{escape(g["name"])} artwork" width="1200" '
             f'height="346" loading="lazy"><div class="body"><h3>{title}</h3><p>{escape(g["blurb"])}</p>'
             f'<div class="badges">{"".join(badges)}</div><p class="links">{" · ".join(links)}</p></div></article>')
 
 
-tgc = (f'<a href="{TGC}">The Game Crafter</a>' if TGC_LIVE else 'The Game Crafter (print on demand, listing opening soon)')
+tgc = (f'print on demand through <a href="{TGC}">The Game Crafter</a>' if TGC_LIVE else
+       '<a href="https://github.com/JayadevHaddadi/jaya-games/issues">get in touch</a> and we will find a way to ship to you')
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
 <title>Jaya Games</title>
 <meta name="description" content="Jaya Games publishes Jayadev Haddadi's board games: Riverbend, Powerlines, Banner Lords, Little Commanders, High Water, Tideline, Relay, Four Paths and Mauna.">
